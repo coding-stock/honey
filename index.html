@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honey Restaurant · Kigali</title>
+<meta name="description" content="Honey Restaurant on KN 2 Ave, Kigali. Breakfast, soups, grill, pizza and drinks. Open every day 7:00 to 22:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><img src="assets/logo/logo-white.png" alt=""></div>
+
+<header class="top" id="top">
+  <a href="#hero" class="brand" aria-label="Honey Restaurant, home"><img src="assets/logo/logo-white.png" alt="Honey Restaurant"></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#menu">Menu</a><a href="#reserve">Reserve</a><a href="#visit">Visit</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-bg"></div><div class="glow"></div>
+  <div class="hero-in">
+    <h1>Come hungry.<br>Stay for the soup.</h1>
+    <p>Breakfast to grill, every day on KN 2 Ave.</p>
+    <div class="row">
+      <a class="btn" href="#menu">View our menu</a>
+    </div>
+    <p class="status" id="open"></p>
+  </div>
+</section>
+
+<section class="about">
+  <p>From the first coffee at seven to the last table at ten, Honey keeps the kitchen warm, the lights low and the grill lit.</p>
+</section>
+
+<section class="soups" id="soups">
+  <div class="soups-txt">
+    <h2>The soups</h2>
+    <p>The dish our guests come back for. Every bowl is served with bread.</p>
+    <ul>
+      <li><span>Mushroom</span><b>5,500</b></li>
+      <li><span>Pumpkin</span><b>5,500</b></li>
+      <li><span>Vegetable</span><b>5,500</b></li>
+      <li><span>Mixed</span><b>6,000</b></li>
+      <li><span>Fish</span><b>6,500</b></li>
+    </ul>
+  </div>
+  <div class="soups-img">
+    <img class="rv" src="assets/img/soup-mushroom.jpg" alt="Bowl of creamy mushroom soup" loading="lazy">
+    <img class="rv" src="assets/img/soup-tomato.jpg" alt="Orange soup garnished with herbs" loading="lazy">
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <h2>The menu</h2>
+  <div class="switch" role="tablist" aria-label="Menu type">
+    <button role="tab" data-g="food" aria-selected="true">Food</button>
+    <button role="tab" data-g="drinks" aria-selected="false">Drinks</button>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Categories"></div>
+  <div class="list" id="list" aria-live="polite"></div>
+  <p class="note" id="note">All other extra accompaniments 2,500</p>
+</section>
+
+<section class="strip">
+  <figure class="rv"><img src="assets/img/grill.jpg" alt="Whole chicken over open flames" loading="lazy"><figcaption>From the grill</figcaption></figure>
+  <figure class="rv"><img src="assets/img/shakes.jpg" alt="Three loaded milkshakes" loading="lazy"><figcaption>Something sweet</figcaption></figure>
+</section>
+
+<section class="reserve" id="reserve">
+  <h2>Save your table</h2>
+  <p>Call, message or email us and we will hold it.</p>
+  <button class="btn" data-reserve>Reserve a table</button>
+</section>
+
+<section class="visit" id="visit">
+  <h2>Visit us</h2>
+  <dl>
+    <div><dt>Address</dt><dd>KN 2 Ave, Kigali</dd></div>
+    <div><dt>Hours</dt><dd>Every day, 7:00 to 22:00</dd></div>
+    <div><dt>Phone</dt><dd><a href="tel:+250781105002">0781105002</a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:honeyrestaurantrw@gmail.com">honeyrestaurantrw@gmail.com</a></dd></div>
+    <div><dt>Instagram</dt><dd><a href="https://instagram.com/honey_restaurantrw" target="_blank" rel="noopener">@honey_restaurantrw</a></dd></div>
+  </dl>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/honey+restaurant/data=!4m2!3m1!1s0x19dca422a18d2f2d:0x7c8056d4d6553fef?sa=X&ved=1t:242&ictx=111">Get directions</a>
+</section>
+</main>
+
+<footer><img src="assets/logo/logo-white.png" alt="Honey Restaurant"><p>Open every day, 7:00 to 22:00 · KN 2 Ave, Kigali</p></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x" id="close" aria-label="Close">&times;</button>
+  <h3 id="dt">Reserve a table</h3>
+  <p>Tell us the date, time and number of guests.</p>
+  <a class="btn" href="tel:+250781105002">Call 0781105002</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/250781105002?text=Hello%20Honey%2C%20I%27d%20like%20to%20reserve%20a%20table.">Message on WhatsApp</a>
+  <a class="btn ghost" href="mailto:honeyrestaurantrw@gmail.com?subject=Table%20reservation">Send an email</a>
+</dialog>
+
+<script src="js/menu-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
