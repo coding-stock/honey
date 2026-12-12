@@ -79,6 +79,34 @@ h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1rem}
 .dish b{font:500 1rem var(--sans);color:var(--amber);white-space:nowrap}
 .note{margin-top:1.5rem;color:var(--mute);font-size:.9rem}
 
+.gallery{padding:9rem 5rem}
+.g-head,.grid{max-width:80rem;margin-inline:auto}
+.g-head{display:flex;flex-direction:column;gap:1rem;margin-bottom:4rem}
+.g-head p{font:300 .65rem "Jost",sans-serif;letter-spacing:.35em;text-transform:uppercase;color:var(--amber)}
+.g-head h2{font:300 clamp(2rem,3vw,3rem)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0}
+.g-head span{color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:320px 240px;grid-auto-rows:240px;gap:6px}
+.ph{display:none}
+.cell{position:relative;overflow:hidden;padding:0;border:0;background:var(--card);color:var(--text);cursor:pointer;opacity:0;transform:scale(.97);transition:opacity .9s ease,transform .9s ease}
+.grid.in .cell{opacity:1;transform:none}
+.tall{grid-row:span 2}.wide{grid-column:span 2}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .7s cubic-bezier(.25,.46,.45,.94)}
+.cell img[src*=cup]{object-position:65% center}
+.cap{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:1.25rem 1.5rem;background:linear-gradient(0deg,rgba(8,20,15,.8),transparent 50%);font:300 .65rem "Jost",sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .4s}
+.cap i{font:normal 1.2rem "Cormorant Garamond",serif;line-height:1;color:var(--amber);transition:transform .3s}
+.cell:hover .cap,.cell:focus-visible .cap{opacity:1}
+.cell:hover img{transform:scale(1.05)}
+.cell:hover .cap i{transform:rotate(45deg)}
+.cell:focus-visible{outline-offset:-3px}
+.ph:not(:has(img)){cursor:default;background:linear-gradient(135deg,rgba(224,138,60,.08),transparent 60%),repeating-linear-gradient(0deg,transparent 0 2px,rgba(255,255,255,.015) 2px 4px),var(--card)}
+@media(hover:none){.cap{opacity:1}}
+
+dialog.lb{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:rgba(8,20,15,.95)}
+dialog.lb[open]{display:grid;place-items:center;animation:fade .3s ease}
+.lb img{max-width:min(900px,90vw);max-height:80vh;border:1px solid var(--line)}
+.lb .x{top:1.2rem;right:1.8rem}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
 .strip{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;padding:0 var(--pad) clamp(3rem,8vw,6rem)}
 .strip figure{position:relative;overflow:hidden;border-radius:2px;min-height:420px}
 .strip img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 1.2s ease}
@@ -119,8 +147,12 @@ dialog .btn{text-align:center}
   .list{grid-template-columns:1fr}
   .strip figure{min-height:300px}
   .visit dl div{grid-template-columns:6rem 1fr}
+  .gallery{padding:6rem 1.5rem}
+  .grid{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:200px}
+  .ph{display:block}
+  .tall{grid-row:auto}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
+  .rv,.cell{opacity:1;transform:none}
 }

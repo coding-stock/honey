@@ -68,6 +68,26 @@
   $("#close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
+  /* Gallery: staggered reveal + lightbox */
+  const grid = $(".grid"), lb = $("#lb"), lbImg = $("#lbImg"), cells = $$(".cell");
+  if (still || !("IntersectionObserver" in window)) grid.classList.add("in");
+  else {
+    const gio = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      cells.forEach((c, i) => setTimeout(() => { c.style.opacity = 1; c.style.transform = "none"; }, i * 80));
+      gio.disconnect();
+    }, { threshold: .1 });
+    gio.observe(grid);
+  }
+  cells.forEach(c => c.addEventListener("click", () => {
+    const img = c.querySelector("img");
+    if (!img) return; // placeholder, no photo yet
+    lbImg.src = img.src; lbImg.alt = img.alt;
+    lb.showModal(); document.body.classList.add("lock");
+  }));
+  lb.addEventListener("click", e => { if (e.target !== lbImg) lb.close(); });
+  lb.addEventListener("close", () => document.body.classList.remove("lock"));
+
   /* Photo reveals */
   const rv = $$(".rv");
   if (still || !("IntersectionObserver" in window)) rv.forEach(el => el.classList.add("in"));
