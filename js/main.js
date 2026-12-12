@@ -27,16 +27,6 @@
   openEl.textContent = isOpen ? "Open now, until 22:00" : "Closed now, opens at 7:00";
   openEl.classList.toggle("on", isOpen);
 
-  /* Hero glow follows the pointer on desktop */
-  const hero = $("#hero");
-  if (!still && matchMedia("(pointer: fine)").matches) {
-    hero.addEventListener("pointermove", e => {
-      const r = hero.getBoundingClientRect();
-      hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      hero.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
-  }
-
   /* Menu */
   const fmt = p => p.split(" / ").map(v => (+v).toLocaleString("en-US")).join(" / ");
   const tabs = $("#tabs"), list = $("#list"), note = $("#note");

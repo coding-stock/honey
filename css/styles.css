@@ -35,10 +35,9 @@ h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1rem}
 .open .burger span:first-child{transform:translateY(4.5px) rotate(45deg)}
 .open .burger span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 
-.hero{--mx:70%;--my:40%;position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:calc(var(--hd) + 2rem) var(--pad) clamp(3rem,9vh,6rem);overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:calc(var(--hd) + 2rem) var(--pad) clamp(3rem,9vh,6rem);overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-2;background:url(../assets/img/cup.jpg) 72% center/cover;animation:zoom 22s ease-out both}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,20,15,.92) 0%,rgba(8,20,15,.55) 55%,rgba(8,20,15,.15) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 35%)}
-.glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(224,138,60,.22),transparent 70%);mix-blend-mode:screen;pointer-events:none}
 @keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
 .hero-in{position:relative;max-width:44rem}
 .hero h1{font-size:clamp(2.8rem,8vw,6rem);letter-spacing:-.01em;margin-bottom:1.2rem}
